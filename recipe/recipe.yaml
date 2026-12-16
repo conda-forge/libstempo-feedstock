@@ -11,6 +11,9 @@ package:
 source:
   url: https://files.pythonhosted.org/packages/source/l/libstempo/libstempo-${{ version }}.tar.gz
   sha256: b8fa0329f2797283c7895e7dd0fe424a977f2d255e9c95cc9b20261ecc790810
+  patches:
+    # See https://github.com/vallis/libstempo/pull/81
+    - 0001-fix-replace-removed-NumPy-a-dtype-aliases-with-S.patch
 
 build:
   number: 2

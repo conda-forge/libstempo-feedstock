@@ -1,0 +1,38 @@
+From 8f0d28c13fa65fba34bf7ac389cfae596e54e980 Mon Sep 17 00:00:00 2001
+From: Rutger van Haasteren <rutger@vhaasteren.com>
+Date: Tue, 28 Jul 2026 21:12:18 +0000
+Subject: [PATCH] fix: replace removed NumPy 'a' dtype aliases with 'S'
+
+NumPy 2.5 (Python >=3.12) no longer accepts 'a32'/'aN', which broke
+telescope() and filename() in CI. Use the supported 'S' aliases instead.
+
+(cherry picked from commit 1aad9e2822717351d4e8d65028b779e888c9d0e8)
+---
+ libstempo/libstempo.pyx | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/libstempo/libstempo.pyx b/libstempo/libstempo.pyx
+index cd30843..7620127 100644
+--- a/libstempo/libstempo.pyx
++++ b/libstempo/libstempo.pyx
+@@ -1843,7 +1843,7 @@ cdef class tempopulsar:
+         mapping tempo2 `telID` values to names by way of the tempo2 runtime file
+         `observatory/aliases`."""
+ 
+-        ret = numpy.zeros(self.nobs,dtype='a32')
++        ret = numpy.zeros(self.nobs,dtype='S32')
+         for i in range(self.nobs):
+             ret[i] = string(self.psr[0].obsn[i].telID)
+             if ret[i] in aliases:
+@@ -1858,7 +1858,7 @@ cdef class tempopulsar:
+         Returns a numpy character array of the filename for each observation,
+         corresponding to tempo2 `fname` fields in the observation struct."""
+ 
+-        ret = numpy.zeros(self.nobs,dtype='a' + str(MAX_FILELEN))
++        ret = numpy.zeros(self.nobs,dtype='S' + str(MAX_FILELEN))
+         for i in range(self.nobs):
+             ret[i] = string(self.psr[0].obsn[i].fname)
+ 
+-- 
+2.47.3
+
