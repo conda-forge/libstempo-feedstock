@@ -1,0 +1,75 @@
+schema_version: 1
+
+context:
+  name: libstempo
+  version: "2.5.1"
+
+package:
+  name: libstempo
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/l/libstempo/libstempo-${{ version }}.tar.gz
+  sha256: b8fa0329f2797283c7895e7dd0fe424a977f2d255e9c95cc9b20261ecc790810
+
+build:
+  number: 2
+  script: ${{ PYTHON }} -m pip install . -vv
+  skip:
+    - win
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib("c") }}
+    - if: build_platform != target_platform
+      then:
+        - cross-python_${{ target_platform }}
+        - cython
+        - numpy
+        - python
+        - tempo2
+  host:
+    - cython
+    - numpy
+    - pip
+    - python
+    - setuptools
+    - tempo2 >=2024.04.1
+  run:
+    - astropy-base >=4.1
+    - ephem >=3.7.7.1
+    - matplotlib-base
+    - numpy
+    - python
+    - pyerfa
+    - scipy
+    - tempo2 >=2024.04.1
+
+tests:
+  - files:
+      recipe:
+        - test_fakepulsar.py
+        - test_imports.py
+        - test_pulsar.py
+    requirements:
+      run:
+        - pytest
+    script:
+      - python -m pytest test*.py -v -ra
+
+about:
+  summary: libstempo - a Python wrapper for tempo2
+  description: |
+    A Python wrapper for tempo2.
+  homepage: http://vallis.github.io/libstempo/
+  repository: https://github.com/vallis/libstempo
+  documentation: http://vallis.github.io/libstempo/
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - mattpitkin
+    - jellis18
