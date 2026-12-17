@@ -246,6 +246,7 @@ In order to produce a uniquely identifiable distribution:
 Feedstock Maintainers
 =====================
 
+* [@duncanmmacleod](https://github.com/duncanmmacleod/)
 * [@jellis18](https://github.com/jellis18/)
 * [@mattpitkin](https://github.com/mattpitkin/)
 
