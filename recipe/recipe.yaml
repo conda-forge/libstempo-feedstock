@@ -16,7 +16,7 @@ source:
     - 0001-fix-replace-removed-NumPy-a-dtype-aliases-with-S.patch
 
 build:
-  number: 2
+  number: 3
   script: ${{ PYTHON }} -m pip install . -vv
   skip:
     - win
